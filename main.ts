@@ -1,5 +1,5 @@
 // Rubik's Cube solver — my own implementation of Kociemba's two-phase algorithm.
-// Written from scratch for rubiks-cube-solver-01-run-20261129 (@jesky).
+// Implemented from scratch for rubiks-cube-solver-01-run-20261129 (@jesky).
 // Cube model: cubie arrays cp/co (8 corners), ep/eo (12 edges), faces U,R,F,D,L,B.
 // Move m = face*3 + power (0 = quarter clockwise, 1 = half, 2 = counter-quarter).
 
@@ -8,7 +8,8 @@ const FACES = 'URFDLB';
 // Corner slots URF,UFL,ULB,UBR,DFR,DLF,DBL,DRB ; edge slots UR,UF,UL,UB,DR,DF,DL,DB,FR,FL,BL,BR.
 const BASIC = [
   // U
-  { cp: [3, 0, 1, 2, 4, 5, 6, 7], co: [0, 0, 0, 0, 0, 0, 0, 0], ep: [3, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11], eo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
+  { cp: [3, 0, 1, 2, 4, 5, 6, 7], co: [0, 0, 0, 0, 0, 0, 0, 0],
+    ep: [3, 0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11], eo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
   // R
   { cp: [4, 1, 2, 0, 7, 5, 6, 3], co: [2, 0, 0, 1, 1, 0, 0, 2], ep: [8, 1, 2, 3, 11, 5, 6, 7, 4, 9, 10, 0], eo: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] },
   // F
